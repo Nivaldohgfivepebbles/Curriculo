@@ -1,93 +1,349 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Currículo de Nivaldo Nolasco Alves Neto, estudante de Engenharia de Software: desenvolvimento web full stack e jogos com Unity.">
   <title>Currículo Online - Nivaldo Nolasco Alves Neto</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
   <style>
-    body {
-      background-color: #ffffff;
-      color: #212529;
-    }
-
-    body.dark-mode {
-      background-color: #212529;
-      color: #ffffff;
-    }
-
     .foto-perfil {
       width: 150px;
       height: 150px;
       object-fit: cover;
     }
+
+    section h2 {
+      border-bottom: 2px solid var(--bs-primary);
+      padding-bottom: .4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .skill-group .badge {
+      font-weight: 500;
+      font-size: .9rem;
+      margin: 0 .3rem .4rem 0;
+    }
+
+    .projeto-card {
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .projeto-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
+    }
+
+    .stack {
+      font-size: .85rem;
+    }
+
+    @media print {
+      #btnTema { display: none; }
+      .projeto-card { break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
 
-  <div class="container text-center py-5">
-    <img src="https://avatars.githubusercontent.com/u/286395015?s=96&v=4" alt="Foto de perfil" class="rounded-circle foto-perfil mb-3">
+  <header class="container text-center py-5">
+    <img src="https://avatars.githubusercontent.com/u/286395015?s=300&v=4" alt="Foto de perfil" class="rounded-circle foto-perfil mb-3">
     <h1>Nivaldo Nolasco Alves Neto</h1>
-    <p class="fs-5">Estudante de Engenharia de software</p>
-    <button onclick="alternarModoNoturno()" class="btn btn-dark">Modo Noturno</button>
-  </div>
+    <p class="fs-5 mb-1">Estudante de Engenharia de Software</p>
+    <p class="text-body-secondary">Desenvolvimento Web Full Stack &middot; Android (Kotlin) &middot; Jogos (Unity)</p>
+    <button id="btnTema" onclick="alternarModoNoturno()" class="btn btn-outline-secondary">Modo Noturno</button>
+  </header>
 
-  <div class="container py-4">
-    <h2>Sobre mim</h2>
-    <p>
-      Sou estudante de Engenharia de software na Unirv. Tenho interesse em desenvolvimento
-      e estou aprendendo HTML, CSS, JavaScript, Bootstrap, MySQL, C# e Unity para criar projetos cada vez melhores.
-    </p>
-  </div>
+  <main>
+
+    <section class="container py-4">
+      <h2>Sobre mim</h2>
+      <p>
+        Sou estudante de Engenharia de Software na UniRV. Gosto de construir projetos completos,
+        do banco de dados à interface: já desenvolvi APIs REST com <strong>Node.js/Express</strong> e
+        <strong>FastAPI</strong>, autenticação com <strong>JWT</strong> e senhas criptografadas com <strong>bcrypt</strong>,
+        bancos <strong>PostgreSQL</strong>, front-ends com <strong>Vue 3/Nuxt</strong> e <strong>Tailwind CSS</strong>,
+        um app Android completo em <strong>Kotlin com Jetpack Compose</strong> e jogos 2D em <strong>Unity com C#</strong>.
+      </p>
+      <p class="mb-0">
+        Busco oportunidades de estágio ou vaga júnior para aplicar o que venho aprendendo e evoluir em equipe.
+      </p>
+    </section>
+
+    <section class="container py-4">
+      <h2>Habilidades</h2>
+
+      <div class="row g-4">
+        <div class="col-md-6 skill-group">
+          <h3 class="h6 text-uppercase text-body-secondary">Front-end</h3>
+          <span class="badge text-bg-primary">HTML5</span>
+          <span class="badge text-bg-primary">CSS3</span>
+          <span class="badge text-bg-primary">JavaScript</span>
+          <span class="badge text-bg-primary">TypeScript</span>
+          <span class="badge text-bg-primary">Vue 3</span>
+          <span class="badge text-bg-primary">Nuxt 4</span>
+          <span class="badge text-bg-primary">Bootstrap</span>
+          <span class="badge text-bg-primary">Tailwind CSS</span>
+          <span class="badge text-bg-primary">daisyUI</span>
+        </div>
+
+        <div class="col-md-6 skill-group">
+          <h3 class="h6 text-uppercase text-body-secondary">Back-end</h3>
+          <span class="badge text-bg-success">Node.js</span>
+          <span class="badge text-bg-success">Express</span>
+          <span class="badge text-bg-success">Python</span>
+          <span class="badge text-bg-success">FastAPI</span>
+          <span class="badge text-bg-success">Pydantic</span>
+          <span class="badge text-bg-success">SQLModel / SQLAlchemy</span>
+          <span class="badge text-bg-success">APIs REST</span>
+          <span class="badge text-bg-success">Consumo de APIs externas</span>
+          <span class="badge text-bg-success">JWT</span>
+          <span class="badge text-bg-success">bcrypt</span>
+          <span class="badge text-bg-success">Segurança web (helmet, rate limit)</span>
+        </div>
+
+        <div class="col-md-6 skill-group">
+          <h3 class="h6 text-uppercase text-body-secondary">Mobile (Android)</h3>
+          <span class="badge text-bg-info">Kotlin</span>
+          <span class="badge text-bg-info">Jetpack Compose</span>
+          <span class="badge text-bg-info">Material 3</span>
+          <span class="badge text-bg-info">MVVM + Repository</span>
+          <span class="badge text-bg-info">StateFlow</span>
+          <span class="badge text-bg-info">Coroutines</span>
+          <span class="badge text-bg-info">Retrofit / OkHttp</span>
+          <span class="badge text-bg-info">Coil</span>
+          <span class="badge text-bg-info">Text-to-Speech</span>
+          <span class="badge text-bg-info">SharedPreferences</span>
+          <span class="badge text-bg-info">Room (SQLite)</span>
+          <span class="badge text-bg-info">Navigation Compose</span>
+          <span class="badge text-bg-info">Geração de PDF</span>
+        </div>
+
+        <div class="col-md-6 skill-group">
+          <h3 class="h6 text-uppercase text-body-secondary">Banco de dados</h3>
+          <span class="badge text-bg-warning">PostgreSQL</span>
+          <span class="badge text-bg-warning">MySQL</span>
+          <span class="badge text-bg-warning">SQL</span>
+          <span class="badge text-bg-warning">Transações</span>
+          <span class="badge text-bg-warning">pgAdmin</span>
+        </div>
+
+        <div class="col-md-6 skill-group">
+          <h3 class="h6 text-uppercase text-body-secondary">Jogos</h3>
+          <span class="badge text-bg-danger">C#</span>
+          <span class="badge text-bg-danger">Unity 6</span>
+          <span class="badge text-bg-danger">Unity Input System</span>
+          <span class="badge text-bg-danger">TextMesh Pro</span>
+          <span class="badge text-bg-danger">Tilemap 2D</span>
+          <span class="badge text-bg-danger">URP</span>
+        </div>
+
+        <div class="col-12 skill-group">
+          <h3 class="h6 text-uppercase text-body-secondary">Ferramentas</h3>
+          <span class="badge text-bg-secondary">Git</span>
+          <span class="badge text-bg-secondary">GitHub</span>
+          <span class="badge text-bg-secondary">VS Code</span>
+          <span class="badge text-bg-secondary">Visual Studio</span>
+          <span class="badge text-bg-secondary">Android Studio</span>
+          <span class="badge text-bg-secondary">Gradle</span>
+          <span class="badge text-bg-secondary">npm</span>
+          <span class="badge text-bg-secondary">ESLint</span>
+          <span class="badge text-bg-secondary">Swagger / OpenAPI</span>
+          <span class="badge text-bg-secondary">Render (deploy)</span>
+        </div>
+      </div>
+    </section>
 
 
-  <div class="container py-4">
-    <h2>Habilidades</h2>
+    <section class="container py-4">
+      <h2>Experiência</h2>
 
-    <p class="mb-1">HTML e CSS</p>
-    <div class="progress mb-3">
-      <div class="progress-bar" style="width: 50%">50%</div>
-    </div>
+      <div class="mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline">
+          <h3 class="h5 mb-0">Desenvolvedor Full Stack: Pokeverse</h3>
+          <span class="text-body-secondary">set. 2026 a nov. 2026</span>
+        </div>
+        <p class="text-body-secondary mb-2">Projeto acadêmico em equipe &middot; Disciplina de Desenvolvimento Web, UniRV &middot; Lançado em 30/11/2026</p>
+        <p class="stack text-body-secondary mb-2">Node.js &middot; Express 5 &middot; PostgreSQL &middot; JWT &middot; bcrypt &middot; helmet &middot; HTML/CSS/JavaScript &middot; Render</p>
+        <ul>
+          <li>Principal desenvolvedor da rede social para fãs de Pokémon da faculdade: front-end, back-end, banco de dados e deploy.</li>
+          <li>Construí a API REST em Express com cadastro e login (por usuário ou e-mail), senhas com bcrypt, sessão via JWT e rotas protegidas por middleware.</li>
+          <li>Modelei o banco PostgreSQL com 6 tabelas relacionadas (usuários, posts, curtidas, comentários, encontros e participantes), com chaves estrangeiras, restrições de integridade e criação automática do esquema.</li>
+          <li>Criei a página de <strong>encontros presenciais</strong> (batalhas, trocas de cartas, torneios), com controle de vagas por transação (<code>SELECT ... FOR UPDATE</code>) para impedir inscrições a mais quando duas pessoas confirmam ao mesmo tempo.</li>
+          <li>Desenvolvi o feed com 4 categorias, cada uma com visual temático (Game Boy, mangá, carta colecionável e Pokédex), posts com imagem comprimida no navegador, curtidas, comentários e aviso de posts novos.</li>
+          <li>Apliquei segurança: limite de tentativas (rate limit), cabeçalhos com helmet, validação do conteúdo das imagens, consultas SQL parametrizadas e proteção contra XSS.</li>
+          <li>Publiquei no Render com front e back no mesmo serviço, banco gerenciado e deploy automático a cada push com verificação de saúde. O site também distribui o APK do app Pokémax.</li>
+        </ul>
+        <a href="https://pokeverse-30es.onrender.com" target="_blank" class="btn btn-sm btn-primary">Ver site no ar</a>
+        <a href="https://github.com/kaiquexsouza/pokeverse" target="_blank" class="btn btn-sm btn-outline-primary">Repositório da equipe</a>
+      </div>
 
-    <p class="mb-1">JavaScript</p>
-    <div class="progress mb-3">
-      <div class="progress-bar" style="width: 70%">70%</div>
-    </div>
+      <div>
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline">
+          <h3 class="h5 mb-0">Desenvolvedor Android: Pokémax</h3>
+          <span class="text-body-secondary">set. 2026 a nov. 2026</span>
+        </div>
+        <p class="text-body-secondary mb-2">Projeto acadêmico em equipe &middot; Disciplina de Desenvolvimento Mobile, UniRV</p>
+        <p class="stack text-body-secondary mb-2">Kotlin &middot; Jetpack Compose &middot; Material 3 &middot; MVVM &middot; Retrofit &middot; Coroutines &middot; Coil &middot; PokéAPI</p>
+        <ul>
+          <li>Principal desenvolvedor do app: autor de quase todos os commits do repositório.</li>
+          <li>Desenvolvi uma Pokédex Android com os 1.025 Pokémon, 100% em Jetpack Compose, com arquitetura MVVM + Repository e estados de tela com sealed classes e StateFlow.</li>
+          <li>Integrei a PokéAPI com Retrofit e Coroutines: carregamento em lotes de 15 em segundo plano, cache em memória com <code>ConcurrentHashMap</code>, tempo limite nas requisições e cancelamento ao trocar de geração.</li>
+          <li>Implementei filtro pelas 9 gerações, busca com debounce, ficha com status, golpes, cadeia evolutiva (incluindo Mega Evoluções) e modo Shiny com GIFs animados.</li>
+          <li>Integrei o login do app à API do Pokeverse (autenticação com JWT), ligando os dois projetos.</li>
+          <li>Criei tradução automática para português, leitura da Pokédex em voz alta (Text-to-Speech), sons originais dos Pokémon, quiz com recorde salvo no aparelho, minijogo de captura e tabela de vantagens de tipos.</li>
+          <li>Layout responsivo, compatível do Android 7 ao Android 16, com APK distribuído pelo site do Pokeverse.</li>
+        </ul>
+        <a href="https://github.com/kaiquexsouza/pokemax" target="_blank" class="btn btn-sm btn-outline-primary">Repositório da equipe</a>
+      </div>
+    </section>
 
-    <p class="mb-1">C#</p>
-    <div class="progress mb-3">
-      <div class="progress-bar" style="width: 90%">90%</div>
-    </div>
+    <section class="container py-4">
+      <h2>Projetos</h2>
 
-    <p class="mb-1">Unity</p>
-    <div class="progress mb-3">
-      <div class="progress-bar" style="width: 80%">80%</div>
-    </div>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
 
-    <p class="mb-1">MySQL</p>
-    <div class="progress mb-3">
-      <div class="progress-bar" style="width: 50%">50%</div>
-    </div>
+        <div class="col">
+          <div class="card h-100 projeto-card">
+            <div class="card-body">
+              <h3 class="h5 card-title">Termografia Elétrica</h3>
+              <p class="stack text-body-secondary mb-2">Kotlin &middot; Jetpack Compose &middot; Room &middot; MVVM &middot; Navigation Compose &middot; PDF</p>
+              <p class="card-text">
+                App Android para inspeção termográfica de painéis elétricos, desenvolvido individualmente.
+                Cadastro dos pontos inspecionados com fotos térmica e visual, cálculo automático do
+                status (Normal, Alerta ou Crítico) pela diferença de temperatura, banco local com Room e
+                geração de relatório técnico em PDF com logo, assinatura e dados do técnico, pronto para
+                compartilhar pelo celular.
+              </p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <span class="badge text-bg-light border">Projeto individual</span>
+            </div>
+          </div>
+        </div>
 
-    <p class="mb-1">Bootstrap</p>
-    <div class="progress mb-3">
-      <div class="progress-bar" style="width: 80%">80%</div>
-    </div>
-  </div>
+        <div class="col">
+          <div class="card h-100 projeto-card">
+            <div class="card-body">
+              <h3 class="h5 card-title">API com FastAPI e PostgreSQL</h3>
+              <p class="stack text-body-secondary mb-2">Python &middot; FastAPI &middot; SQLModel &middot; Pydantic &middot; PostgreSQL</p>
+              <p class="card-text">
+                API REST com CRUD completo, validação de dados com Pydantic e acesso ao banco via SQLModel.
+                Autenticação com hash de senha (bcrypt) e tokens JWT, configuração por variáveis
+                de ambiente e documentação automática pelo Swagger.
+              </p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="https://github.com/Nivaldohgfivepebbles/FastAPI_BD" target="_blank" class="btn btn-sm btn-outline-primary">Ver no GitHub</a>
+            </div>
+          </div>
+        </div>
 
-  <div class="container py-4 mb-5">
-    <h2>Contato</h2>
-    <p>Email: <a href="mailto:nivaldo.nolasco.alves.neto@gmail.com">nivaldo.nolasco.alves.neto@gmail.com</a></p>
-    <p>LinkedIn: <a href="https://linkedin.com/in/NivaldoNolascoAlvesNeto" target="_blank">linkedin.com/in/NivaldoNolascoAlvesNeto</a></p>
-    <p>GitHub: <a href="https://github.com/Nivaldohgfivepebbles" target="_blank">github.com/Nivaldohgfivepebbles</a></p>
-  </div>
+        <div class="col">
+          <div class="card h-100 projeto-card">
+            <div class="card-body">
+              <h3 class="h5 card-title">NodeVueNux</h3>
+              <p class="stack text-body-secondary mb-2">Vue 3 &middot; Nuxt 4 &middot; TypeScript &middot; Tailwind CSS &middot; daisyUI</p>
+              <p class="card-text">
+                Aplicação Nuxt com renderização no servidor (SSR) e navegação SPA. Landing page com
+                componentes reutilizáveis, módulos de SEO, imagens, fontes e ícones, e uma página de
+                cadastro com validação de formulário e feedback visual.
+              </p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="https://github.com/Nivaldohgfivepebbles/nodevuenux" target="_blank" class="btn btn-sm btn-outline-primary">Ver no GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100 projeto-card">
+            <div class="card-body">
+              <h3 class="h5 card-title">Colete as Frutas</h3>
+              <p class="stack text-body-secondary mb-2">Unity 6 &middot; C# &middot; Input System &middot; TextMesh Pro</p>
+              <p class="card-text">
+                Jogo de coleta desenvolvido em Unity com scripts em C#, controles pelo novo Input System,
+                interface com TextMesh Pro e uso de prefabs. Possui build executável para Windows.
+              </p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="https://github.com/Nivaldohgfivepebbles/Collect-fruits" target="_blank" class="btn btn-sm btn-outline-primary">Código</a>
+              <a href="https://github.com/Nivaldohgfivepebbles/Games_Project" target="_blank" class="btn btn-sm btn-outline-secondary">Build jogável</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100 projeto-card">
+            <div class="card-body">
+              <h3 class="h5 card-title">Ovelha Click</h3>
+              <p class="stack text-body-secondary mb-2">Unity &middot; 2D &middot; Tilemap &middot; URP</p>
+              <p class="card-text">
+                Jogo 2D em Unity com cenário montado em Tilemap, assets em pixel art e
+                Universal Render Pipeline.
+              </p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="https://github.com/Nivaldohgfivepebbles/Ovelhaclick" target="_blank" class="btn btn-sm btn-outline-primary">Ver no GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100 projeto-card">
+            <div class="card-body">
+              <h3 class="h5 card-title">Currículo Online</h3>
+              <p class="stack text-body-secondary mb-2">HTML &middot; Bootstrap 5 &middot; JavaScript</p>
+              <p class="card-text">
+                Esta página: currículo responsivo com Bootstrap, modo noturno que fica salvo
+                entre visitas e versão pronta para impressão.
+              </p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="https://github.com/Nivaldohgfivepebbles/Curriculo" target="_blank" class="btn btn-sm btn-outline-primary">Ver no GitHub</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="container py-4">
+      <h2>Formação</h2>
+      <h3 class="h5 mb-1">Bacharelado em Engenharia de Software</h3>
+      <p class="text-body-secondary mb-3">UniRV - Universidade de Rio Verde &middot; Em andamento</p>
+
+      <h3 class="h5 mb-1">Curso de Desenvolvimento de Jogos com Unity</h3>
+      <p class="text-body-secondary mb-0">Estudos práticos de Unity e C#</p>
+    </section>
+
+    <section class="container py-4 mb-5">
+      <h2>Contato</h2>
+      <p>Email: <a href="mailto:nivaldo.nolasco.alves.neto@gmail.com">nivaldo.nolasco.alves.neto@gmail.com</a></p>
+      <p>LinkedIn: <a href="https://linkedin.com/in/NivaldoNolascoAlvesNeto" target="_blank">linkedin.com/in/NivaldoNolascoAlvesNeto</a></p>
+      <p>GitHub: <a href="https://github.com/Nivaldohgfivepebbles" target="_blank">github.com/Nivaldohgfivepebbles</a></p>
+    </section>
+
+  </main>
 
   <script>
-    function alternarModoNoturno() {
-      document.body.classList.toggle('dark-mode');
+    const html = document.documentElement;
+    const botao = document.getElementById('btnTema');
+
+    function aplicarTema(tema) {
+      html.setAttribute('data-bs-theme', tema);
+      botao.textContent = tema === 'dark' ? 'Modo Claro' : 'Modo Noturno';
     }
+
+    function alternarModoNoturno() {
+      const novo = html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('tema', novo);
+      aplicarTema(novo);
+    }
+
+    aplicarTema(localStorage.getItem('tema') || 'light');
   </script>
 
 </body>
